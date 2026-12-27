@@ -1,13 +1,13 @@
 package menu
 
 import (
+	"fmt"
+	"os"
+	"sort"
+
 	"github.com/charmbracelet/bubbles/key"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/huh"
-	"os"
-	"os/exec"
-	"runtime"
-	"sort"
 )
 
 // menuFormData holds all the data needed to render a menu
@@ -89,7 +89,10 @@ func renderMenu(title string, items map[string]*MenuItem, tc ThemeConfig) (strin
 		return "", err
 	}
 
-	finalModel := result.(menuModel)
+	finalModel, ok := result.(menuModel)
+	if !ok {
+		return "", fmt.Errorf("unexpected model type from menu program")
+	}
 
 	// Handle navigation actions
 	if finalModel.menuData.Quit {
@@ -123,17 +126,9 @@ func renderMenu(title string, items map[string]*MenuItem, tc ThemeConfig) (strin
 	return "", nil
 }
 
-// clearScreen clears the terminal screen based on OS
+// clearScreen clears the terminal screen using ANSI escape sequences
 func clearScreen() {
-	var cmd *exec.Cmd
-	if runtime.GOOS == "windows" {
-		cmd = exec.Command("cmd", "/c", "cls")
-	} else {
-		cmd = exec.Command("clear")
-	}
-
-	cmd.Stdout = os.Stdout
-	cmd.Run()
+	fmt.Fprint(os.Stdout, "\033[2J\033[H")
 }
 
 // prepareMenuForm creates the menu form with all options

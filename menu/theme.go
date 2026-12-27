@@ -83,9 +83,6 @@ func (tc *ThemeConfig) CreateTheme() (*huh.Theme, error) {
 		t.Focused.Title = t.Focused.Title.Background(lipgloss.Color(tc.TitleBackground))
 	}
 	// Title border - bottom
-	if tc.TitleBorder != "" {
-		t.Focused.Title.BorderBottom(false)
-	}
 	t.Focused.Title = t.Focused.Title.Border(borderTypes[tc.TitleBorder], false, false, true, false)
 
 	// Option style
@@ -93,7 +90,7 @@ func (tc *ThemeConfig) CreateTheme() (*huh.Theme, error) {
 		Foreground(lipgloss.Color(tc.OptionForeground)).
 		Bold(tc.OptionBold)
 	if tc.OptionBackground != "" {
-		t.Focused.UnselectedOption = t.Focused.Option.Background(lipgloss.Color(tc.OptionBackground))
+		t.Focused.UnselectedOption = t.Focused.UnselectedOption.Background(lipgloss.Color(tc.OptionBackground))
 	}
 
 	// SelectedOption style
