@@ -223,7 +223,7 @@ func createFormWithKeyBindings(title string, options []huh.Option[int],
 		),
 		Select: huh.SelectKeyMap{
 			Submit: key.NewBinding(
-				key.WithKeys("enter", "right"),
+				key.WithKeys("enter", "right", "l"),
 				key.WithHelp("enter/right", "submit"),
 			),
 			Up: key.NewBinding(
